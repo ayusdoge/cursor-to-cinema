@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Ayush — From Cursor to Cinema</title>
+    <meta name="description" content="An interactive short film about code and cinema, by Ayush, creative developer and video editor." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/assets/fonts/Syne-Variable.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <div id="gate" class="gate">
+      <button id="start" class="gate-btn" type="button" aria-label="Start the film"><span class="caret"></span></button>
+      <p>Click the cursor<br />to start the film</p>
+      <small>Sound on · scroll slowly</small>
+    </div>
+
+    <div class="ui">
+      <header class="top">
+        <button id="home" class="brand" type="button" aria-label="Back to the start">Ayush<span>.</span></button>
+        <button id="sound" class="sound" type="button" aria-label="Toggle sound"><i></i><i></i><i></i><i></i></button>
+      </header>
+
+      <div id="act" class="act" aria-live="polite"></div>
+      <div id="subs" class="subs" aria-live="polite"></div>
+
+      <div id="prompt" class="prompt" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" /><circle class="fill" cx="50" cy="50" r="44" /></svg>
+        <span></span>
+      </div>
+
+      <footer class="bottom">
+        <span id="chapter" class="chapter"></span>
+        <div id="dashes" class="dashes"></div>
+        <a id="contact" class="contact-link" href="#end">Contact</a>
+      </footer>
+    </div>
+
+    <!-- EDIT: your email and links -->
+    <section id="end" class="end" aria-hidden="true">
+      <p class="end-kicker">Ayush · creative developer &amp; video editor</p>
+      <h2>I build for the web<br />and cut for the screen.</h2>
+      <a class="end-mail" href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>
+      <ul class="end-links">
+        <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube ↗</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
+      </ul>
+      <button id="again" class="again" type="button">Play again ↺</button>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -246,8 +246,7 @@ export class CutScene extends StoryScene {
     this.aim(pointer);
   }
 
-
   focusPoint() {
-    return new THREE.Vector3(PH, TOP, -3.3);
+    return (this._focus ??= new THREE.Vector3()).set(PH, TOP, -3.3);
   }
 }

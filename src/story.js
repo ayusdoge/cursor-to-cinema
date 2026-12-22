@@ -16,8 +16,8 @@ export const STORY = [
     out: { mode: 0, len: 0.9 },
     locks: [{ at: 2.3, event: 'type' }],
     subs: [
-      { text: 'Every story starts\non a blank page.', from: 1.0, to: 1.8, pos: 'tl' },
-      { text: 'A cursor blinks,\nwaiting for the first word.', from: 1.8, to: 2.6, pos: 'br' },
+      { text: "I'm Ayush. First-year CS\nat Newton School of Technology.", from: 1.0, to: 1.8, pos: 'tl' },
+      { text: 'Before any of it,\nthere was a blinking cursor.', from: 1.8, to: 2.6, pos: 'br' },
       { text: 'So I started typing.', from: 2.7, to: 3.7, pos: 'tl' },
       { text: 'Line by line,\nthe code became a place.', from: 4.4, to: 5.8, pos: 'bl' }
     ]
@@ -29,9 +29,9 @@ export const STORY = [
     out: { mode: 1, len: 1 },
     locks: [{ at: 2.6, event: 'roll' }],
     subs: [
-      { text: 'The code grew hills,\ntrees and sky.', from: 1.1, to: 1.9, pos: 'tl' },
-      { text: 'A world worth filming.', from: 1.9, to: 2.6, pos: 'br' },
-      { text: 'Rolling.', from: 2.7, to: 3.4, pos: 'tl' }
+      { text: 'Code can build places\nyou can walk around in.', from: 1.1, to: 1.9, pos: 'tl' },
+      { text: 'So I build them.', from: 1.9, to: 2.6, pos: 'br' },
+      { text: 'Then I film them.', from: 2.7, to: 3.4, pos: 'tl' }
     ]
   },
   {
@@ -41,9 +41,9 @@ export const STORY = [
     out: { mode: 0, len: 0.9 },
     locks: [],
     subs: [
-      { text: 'Light hits the film.', from: 1.1, to: 1.9, pos: 'tl' },
-      { text: 'Moments turn into frames.', from: 2.0, to: 2.8, pos: 'br' },
-      { text: 'Hours of footage,\nwaiting to be shaped.', from: 2.9, to: 3.6, pos: 'bl' }
+      { text: 'Code was half of it.\nVideo was the other half.', from: 1.1, to: 1.9, pos: 'tl' },
+      { text: 'After Effects open,\nheadphones on.', from: 2.0, to: 2.8, pos: 'br' },
+      { text: 'Then hours of footage\nwait to be cut.', from: 2.9, to: 3.6, pos: 'bl' }
     ]
   },
   {
@@ -56,7 +56,7 @@ export const STORY = [
       { at: 3.5, event: 'grade' }
     ],
     subs: [
-      { text: 'Then came the edit.', from: 1.1, to: 1.6, pos: 'tl' },
+      { text: 'This is the part I love.', from: 1.1, to: 1.6, pos: 'tl' },
       { text: 'Every cut is a choice.', from: 1.6, to: 2.0, pos: 'br' },
       { text: "Cut what doesn't\nserve the story.", from: 2.2, to: 3.2, pos: 'tl' },
       { text: 'Color decides\nhow it feels.', from: 3.6, to: 4.6, pos: 'bl' }
@@ -65,11 +65,12 @@ export const STORY = [
   {
     Scene: CinemaScene,
     act: ['Act V', 'The', 'Premiere'],
+    title: false, // the cinema screen already shows the name
     len: 4.2,
     locks: [],
     subs: [
       { text: 'Lights down.', from: 1.1, to: 1.8, pos: 'tl' },
-      { text: 'Every frame, every line of code,\nfor this moment.', from: 1.9, to: 2.9, pos: 'br' }
+      { text: 'Four projects showing tonight.\nStay for the credits.', from: 1.9, to: 2.9, pos: 'br' }
     ]
   }
 ];

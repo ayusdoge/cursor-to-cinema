@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Ayush — From Cursor to Cinema</title>
-    <meta name="description" content="An interactive short film about code and cinema, by Ayush, creative developer and video editor." />
+    <title>Ayush Rawat — From Cursor to Cinema</title>
+    <meta name="description" content="The portfolio of Ayush Rawat, developer and video editor: an interactive short film about code and cinema, followed by his projects and credits." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/assets/fonts/Syne-Variable.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -14,11 +14,13 @@
 
     <div id="gate" class="gate">
       <button id="start" class="gate-btn" type="button" aria-label="Start the film"><span class="caret"></span></button>
-      <p>Click the cursor<br />to start the film</p>
-      <small>Sound on · scroll slowly</small>
+      <h1 class="gate-title">Ayush presents<br />From Cursor to Cinema</h1>
+      <p class="gate-hint">Press the cursor to begin</p>
+      <a class="gate-skip" href="#now-showing">Skip to the projects</a>
+      <small>Turn the sound on and scroll slowly</small>
     </div>
 
-    <div class="ui">
+    <div class="ui" inert>
       <header class="top">
         <button id="home" class="brand" type="button" aria-label="Back to the start">Ayush<span>.</span></button>
         <button id="sound" class="sound" type="button" aria-label="Toggle sound"><i></i><i></i><i></i><i></i></button>
@@ -30,23 +32,48 @@
       <footer class="bottom">
         <span id="chapter" class="chapter"></span>
         <div id="dashes" class="dashes"></div>
-        <a id="contact" class="contact-link" href="#end">Contact</a>
+        <a id="work" class="contact-link" href="#now-showing">Work</a>
       </footer>
     </div>
 
-    <!-- EDIT: your email and links -->
-    <section id="end" class="end" aria-hidden="true">
-      <p class="end-kicker">Ayush · creative developer &amp; video editor</p>
-      <h2>I build for the web<br />and cut for the screen.</h2>
-      <a class="end-mail" href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>
-      <ul class="end-links">
-        <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a></li>
-        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube ↗</a></li>
-        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
-      </ul>
-      <button id="again" class="again" type="button">Play again ↺</button>
-    </section>
+    <!-- the credits roll after the premiere; content comes from src/projects.js and src/profile.js (see src/credits.js) -->
+    <main id="end" class="end" aria-hidden="true" aria-label="Credits" inert>
+      <h1 class="sr">Ayush Rawat — From Cursor to Cinema</h1>
+      <div class="end-card">
+        <p class="end-kicker">Ayush Rawat, developer and video editor</p>
+        <h2>I build for the web<br />and cut for the screen.</h2>
+        <p class="end-line">Got a site to build or a film to cut? Write to me.</p>
+        <a class="end-mail" href="mailto:ayus123gg@gmail.com">ayus123gg@gmail.com</a>
+        <p class="end-cue" aria-hidden="true">Scroll for the work</p>
+      </div>
+
+      <section id="now-showing" class="reel" aria-labelledby="now-showing-title">
+        <h2 id="now-showing-title" class="reel-title">Now showing</h2>
+        <div id="posters" class="posters"></div>
+      </section>
+
+      <section class="reel edits" aria-labelledby="edits-title">
+        <h2 id="edits-title" class="reel-title">Video edits</h2>
+        <p>My edits aren't public. Message me on LinkedIn and I'll send you the reel.</p>
+        <a class="end-mail" data-profile="linkedin" href="#" target="_blank" rel="noopener">Message me on LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+      </section>
+
+      <section class="reel" aria-labelledby="credits-title">
+        <h2 id="credits-title" class="reel-title">End credits</h2>
+        <div id="crew" class="crew"></div>
+      </section>
+
+      <section id="contact-block" class="reel wrap" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="reel-title">Let's make something</h2>
+        <a class="end-mail" href="mailto:ayus123gg@gmail.com">ayus123gg@gmail.com</a>
+        <ul class="end-links">
+          <li><a data-profile="github" href="#" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a></li>
+          <li><a data-profile="linkedin" href="#" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+        </ul>
+        <button id="again" class="again" type="button">Watch again</button>
+        <p class="fine">No code was harmed in the making of this film.</p>
+      </section>
+    </main>
 
     <script type="module" src="/src/main.js"></script>
   </body>

@@ -82,10 +82,10 @@ export class WorldScene extends StoryScene {
     this.head.position.y = 2.05;
     this.rig.add(this.head);
     this.head.add(new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.0, 0.8), dark));
-    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 0.7, 16), toon('#2b2a33'));
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 0.7, 48), toon('#2b2a33'));
     lens.rotation.x = Math.PI / 2;
     lens.position.z = 0.75;
-    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.06, 16), toon('#9cc3d5'));
+    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.06, 48), toon('#9cc3d5'));
     glass.rotation.x = Math.PI / 2;
     glass.position.z = 1.1;
     this.head.add(lens, glass);
@@ -125,8 +125,7 @@ export class WorldScene extends StoryScene {
     this.aim(pointer);
   }
 
-
   focusPoint() {
-    return new THREE.Vector3(0, this.top + 2.05, -8.9);
+    return (this._focus ??= new THREE.Vector3()).set(0, this.top + 2.05, -8.9);
   }
 }

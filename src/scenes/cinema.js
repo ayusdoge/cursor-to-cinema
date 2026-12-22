@@ -11,7 +11,7 @@ const KEYS = [
 
 // EDIT: what the cinema screen says
 const NAME = 'AYUSH';
-const ROLE = 'creative developer & video editor';
+const ROLE = 'developer & video editor';
 
 function screenTexture() {
   const c = document.createElement('canvas');
@@ -25,7 +25,8 @@ function screenTexture() {
     ctx.fillRect(0, 0, c.width, c.height);
     ctx.fillStyle = '#2b2a33';
     ctx.textAlign = 'center';
-    ctx.font = '800 300px Syne, sans-serif';
+    let px = 300; // shrink until the name fills 80% of the screen with equal margins
+    do ctx.font = `800 ${px--}px Syne, sans-serif`; while (ctx.measureText(NAME).width > c.width * 0.8);
     ctx.fillText(NAME, 800, 400);
     ctx.font = '500 44px ui-monospace, Menlo, monospace';
     ctx.fillText(ROLE.toUpperCase(), 800, 500);

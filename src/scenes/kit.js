@@ -101,9 +101,12 @@ export class StoryScene {
 
   setAspect(aspect) {
     this.camera.aspect = aspect;
+    // shots are framed for a 16:10 screen; on narrower (phone) screens widen the vertical fov
+    // to keep the same width in frame, capped so the perspective doesn't fisheye
+    const half = Math.atan(Math.tan(THREE.MathUtils.degToRad(20)) * Math.max(1, 1.6 / aspect));
+    this.camera.fov = Math.min(80, THREE.MathUtils.radToDeg(half * 2));
     this.camera.updateProjectionMatrix();
   }
-
 
   focusPoint() {
     return null; // world position the outgoing transition centers on

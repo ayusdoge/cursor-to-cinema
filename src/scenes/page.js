@@ -6,15 +6,17 @@ import { StoryScene, toon, noise, ease, range, cameraPath } from './kit.js';
 
 // EDIT: the code that gets typed
 const CODE = [
-  '// portfolio.js — ayush',
+  '// portfolio.js — ayush rawat',
   "import { Scene, Camera } from 'three';",
   "import { timeline } from './edit.js';",
   '',
   'const me = {',
-  "  name: 'Ayush',",
-  "  roles: ['developer', 'editor'],",
-  "  tools: ['three.js', 'react', 'premiere'],",
-  '  fps: 24,',
+  "  name: 'Ayush Rawat',",
+  "  school: 'Newton School of Technology',",
+  "  course: 'B.Tech CSE', year: 1,",
+  "  code: ['python', 'java', 'javascript'],",
+  "  edit: ['after effects', 'photoshop'],",
+  "  hobbies: ['music', 'editing', 'gaming'],",
   '};',
   '',
   'function buildWorld(idea) {',
@@ -26,13 +28,13 @@ const CODE = [
   'function cut(footage) {',
   '  return footage',
   '    .filter((shot) => shot.servesStory)',
-  '    .sort(byEmotion);',
+  '    .sort(byFeeling);',
   '}',
   '',
+  '// coding mind-visuals into reality',
   'while (curious) {',
   '  build(); film(); edit();',
   '}',
-  '',
   'export default render(me);'
 ];
 
@@ -196,5 +198,4 @@ export class PageScene extends StoryScene {
     cameraPath(KEYS, local, this.pos, this.look);
     this.aim(pointer);
   }
-
 }

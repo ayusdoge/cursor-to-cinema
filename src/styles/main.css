@@ -41,8 +41,9 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
+  border-radius: 4px;
 }
 
 #gl {
@@ -57,6 +58,7 @@ button {
 .inked {
   color: var(--cream);
   -webkit-text-stroke: 1.2px var(--ink);
+  paint-order: stroke fill;
   text-shadow: 2px 3px 0 var(--ink);
 }
 
@@ -129,19 +131,47 @@ button {
   }
 }
 
-.gate p {
+.gate p,
+.gate h1 {
   margin: 0;
+}
+
+.gate-title {
   font-weight: 800;
-  font-size: 1.35rem;
-  line-height: 1.1;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.05;
   text-transform: uppercase;
 }
 
+.gate-hint {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.gate-skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  margin-top: -12px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  opacity: 0.75;
+}
+
+.gate-skip:hover,
+.gate-skip:focus-visible {
+  opacity: 1;
+  color: var(--accent);
+}
+
 .gate small {
-  font: 500 0.72rem var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.6;
+  font-weight: 500;
+  font-size: 0.85rem;
+  opacity: 0.75;
 }
 
 /* ---------- overlay UI ---------- */
@@ -165,7 +195,7 @@ button {
   position: fixed;
   left: 0;
   right: 0;
-  z-index: 5;
+  z-index: 9; /* above the credits (.end, 8) so Home, sound and the footer link stay usable there */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -183,8 +213,11 @@ button {
 .brand {
   font-weight: 800;
   font-size: 1.3rem;
+  padding: 10px 12px;
+  margin: -10px -12px;
   color: var(--cream);
   -webkit-text-stroke: 1px var(--ink);
+  paint-order: stroke fill;
   text-shadow: 2px 2px 0 var(--ink);
 }
 
@@ -196,8 +229,9 @@ button {
   display: flex;
   align-items: flex-end;
   gap: 3px;
-  height: 22px;
-  padding: 4px;
+  height: 44px;
+  padding: 11px 12px;
+  margin: -11px -12px;
 }
 
 .sound i {
@@ -224,17 +258,20 @@ button {
 
 .chapter,
 .contact-link {
-  font: 700 0.78rem var(--display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 700 0.85rem var(--display);
+  letter-spacing: 0.06em;
   color: var(--cream);
-  text-shadow: 1px 1px 0 var(--ink);
+  -webkit-text-stroke: 1px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 2px 2px 0 var(--ink);
   text-decoration: none;
   min-width: 9rem;
 }
 
 .contact-link {
   text-align: right;
+  padding: 14px 0;
+  margin: -14px 0;
 }
 
 .dashes {
@@ -245,15 +282,15 @@ button {
 .dashes i {
   width: 48px;
   height: 2px;
-  background: rgba(255, 244, 220, 0.35);
-  box-shadow: 0 1px 0 rgba(43, 42, 51, 0.4);
+  background: rgba(43, 42, 51, 0.25);
+  box-shadow: 0 1px 0 rgba(255, 244, 220, 0.35);
   overflow: hidden;
 }
 
 .dashes b {
   display: block;
   height: 100%;
-  background: var(--cream);
+  background: var(--accent);
   transform-origin: left;
   transform: scaleX(0);
 }
@@ -285,12 +322,13 @@ button {
 .act span {
   display: block;
   font-weight: 800;
-  font-size: clamp(3.4rem, 11vw, 10rem);
+  font-size: clamp(2rem, 9vw, 10rem);
   line-height: 0.92;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--cream);
   -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
   text-shadow: 4px 5px 0 var(--ink);
 }
 
@@ -305,15 +343,17 @@ button {
 .sub {
   position: fixed;
   z-index: 4;
-  max-width: min(30rem, 80vw);
+  max-width: min(36rem, 84vw);
   margin: 0;
   white-space: pre-line;
+  text-wrap: balance;
   font-weight: 800;
-  font-size: clamp(1.2rem, 2.1vw, 1.9rem);
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
   line-height: 1.1;
   text-transform: uppercase;
   color: var(--cream);
   -webkit-text-stroke: 1px var(--ink);
+  paint-order: stroke fill;
   text-shadow: 2px 3px 0 var(--ink);
   opacity: 0;
   translate: 0 12px;
@@ -330,19 +370,30 @@ button {
 .sub.bl { bottom: 17vh; left: 8vw; }
 .sub.br { bottom: 17vh; right: 8vw; text-align: right; }
 
-/* ---------- end card ---------- */
+/* ---------- end card + credits ---------- */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .end {
   position: fixed;
   inset: 0;
   z-index: 8;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 18px;
-  padding: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 96px; /* anchors and focused links stop clear of the fixed header and footer */
+  touch-action: pan-y;
+  user-select: text;
+  -webkit-user-select: text;
+  padding: 0 clamp(16px, 4vw, 56px);
   text-align: center;
   color: var(--cream);
-  background: rgba(18, 13, 22, 0.8);
+  background: rgba(18, 13, 22, 0.86);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   opacity: 0;
@@ -355,11 +406,23 @@ button {
   visibility: visible;
 }
 
+.end a {
+  color: inherit;
+}
+
+.end-card {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 24px 0 72px;
+  position: relative;
+}
+
 .end-kicker {
   margin: 0;
-  font: 600 0.8rem var(--mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font: 600 0.95rem var(--display);
   opacity: 0.85;
 }
 
@@ -369,62 +432,322 @@ button {
   font-size: clamp(1.8rem, 4.6vw, 4.2rem);
   line-height: 0.98;
   text-transform: uppercase;
+  text-wrap: balance;
   -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
   text-shadow: 3px 4px 0 var(--ink);
 }
 
-.end-mail {
+.end-line,
+.edits p {
+  margin: 0;
+  max-width: 30rem;
+  font-weight: 500;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.45;
+  text-wrap: balance;
+  opacity: 0.9;
+}
+
+/* .end a sets color, so these need the .end prefix */
+.end .end-mail {
   margin-top: 10px;
+  padding: 14px 28px;
+  border-radius: 99px;
   font-weight: 700;
-  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
-  color: var(--cream);
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  color: var(--ink);
+  background: var(--cream);
   text-decoration: none;
-  border-bottom: 2px solid var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.end .end-mail:hover {
+  color: var(--cream);
+  background: var(--accent);
+}
+
+.end-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* a short reel-leader line under the cue */
+.end-cue::after {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 28px;
+  margin: 10px auto 0;
+  background: var(--accent);
+}
+
+/* each block of the credits */
+.reel {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding: clamp(64px, 12vh, 120px) 0;
+}
+
+.end .reel-title {
+  font-size: clamp(1.7rem, 3.6vw, 3rem);
+}
+
+/* ---------- now showing: projects as one-sheets ---------- */
+.posters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 420px));
+  justify-content: center;
+  gap: clamp(24px, 2.4vw, 36px);
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 18px 0;
+  container-type: inline-size;
+  color: var(--ink);
+  background: var(--cream);
+  border-radius: 3px;
+  box-shadow: 0 28px 50px -18px rgba(0, 0, 0, 0.7);
+}
+
+/* the printed keyline every one-sheet has */
+.poster::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.poster-tag {
+  margin: 4px 0 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.poster-art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ink);
+  border-radius: 1px;
+}
+
+/* shown when the screenshot is missing */
+.poster-art::before {
+  content: attr(data-name);
+  content: attr(data-name) / ''; /* decorative: the h3 already names the poster */
+  padding: 0 16px;
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+}
+
+.poster-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.poster-art a {
+  position: absolute;
+  inset: 0;
+}
+
+.poster h3 {
+  margin: 6px 0 0;
+  font-weight: 800;
+  /* sized to the poster and the name's longest word (--len, set in credits.js) so no word breaks */
+  font-size: min(2.6rem, 100cqi / (var(--len) * 1.02));
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0.07em 0.07em 0 var(--accent);
+}
+
+.poster-about {
+  margin: 0;
+  font-weight: 500;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* the billing block: the small dense credits printed at the foot of a poster */
+.poster-billing {
+  margin: auto 0 0;
+  padding-top: 4px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0.85;
+}
+
+/* links sit on a tear-off ticket stub */
+.poster-stub {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 4px -18px 0;
+  padding: 8px 12px 14px;
+  border-top: 2px dashed var(--ink);
+  background:
+    radial-gradient(circle at 0 0, rgba(18, 13, 22, 0.86) 9px, transparent 10px),
+    radial-gradient(circle at 100% 0, rgba(18, 13, 22, 0.86) 9px, transparent 10px);
+  position: relative;
+  z-index: 1;
+}
+
+.poster-stub a {
+  padding: 12px 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.poster-stub a:hover {
+  color: var(--accent);
+}
+
+/* ---------- end credits: a crew list ---------- */
+.crew {
+  display: grid;
+  gap: 14px;
+  width: min(40rem, 100%);
+}
+
+.crew h3 {
+  margin: 34px 0 6px;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.crew h3:first-child {
+  margin-top: 0;
+}
+
+.crew dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 28px;
+  margin: 0;
+}
+
+.crew dt {
+  text-align: right;
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.7;
+}
+
+.crew dd {
+  margin: 0;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+/* ---------- contact ---------- */
+.wrap {
+  min-height: 100svh;
+  align-content: center;
+  padding-top: 64px;
 }
 
 .end-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px 26px;
+  gap: 10px 32px;
   list-style: none;
   padding: 0;
-  margin: 4px 0 10px;
+  margin: 4px 0 6px;
 }
 
 .end-links a {
+  display: inline-block;
+  padding: 12px 6px;
+  margin: -12px -6px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.end-links a:hover {
+  color: var(--accent);
+}
+
+.again {
   font-weight: 600;
-  color: var(--cream);
-  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 13px 8px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
   opacity: 0.85;
 }
 
-.end a:hover {
+.again:hover {
   color: var(--accent);
   opacity: 1;
 }
 
-.again {
-  font: 700 0.8rem var(--mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding: 12px 20px;
-  border: 1.5px solid var(--cream);
-  border-radius: 99px;
-}
-
-.again:hover {
-  background: var(--cream);
-  color: var(--ink);
+.fine {
+  margin: 40px 0 0;
+  font-size: 0.8rem;
+  opacity: 0.55;
 }
 
 @media (max-width: 640px) {
-  .dashes i { width: 22px; }
-  .chapter, .contact-link { min-width: 0; font-size: 0.68rem; }
+  .gate { padding: 0 24px; }
+  .gate-title { font-size: 1.3rem; }
+  .dashes i { width: 16px; }
+  .chapter { display: none; }
+  .contact-link { min-width: 0; }
   .sub.tr, .sub.br { right: 6vw; }
   .sub.tl, .sub.bl { left: 6vw; }
+  .crew dl { grid-template-columns: 2fr 3fr; gap: 12px 18px; }
+  .crew dd { font-size: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .caret, .sound i { animation: none; }
+  .sub { translate: none; transition: opacity 0.7s ease; }
 }

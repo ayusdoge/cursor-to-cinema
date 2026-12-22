@@ -6,6 +6,7 @@ import { StoryScene, toon, rng, ease } from './kit.js';
 const FRAMES = 6;
 const FW = 320;
 const FH = 240;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function drawFrame(ctx, i, x, y, w, h) {
   const cx = x + w / 2, cy = y + h / 2;
@@ -162,7 +163,7 @@ export class FilmScene extends StoryScene {
     const z = 4 - k * 124;
     this.pos.set(0, 0, z);
     this.look.set(0, 0, z - 12);
-    const roll = local * 0.6;
+    const roll = REDUCED ? 0 : local * 0.6;
     this.camera.up.set(Math.sin(roll), Math.cos(roll), 0);
     this.aim(pointer);
   }

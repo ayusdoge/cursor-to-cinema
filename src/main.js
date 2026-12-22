@@ -21,14 +21,10 @@ function build() {
   resize();
 }
 
-// ---------- slow, weighted scroll with locks ----------
+// ---------- slow, weighted scroll ----------
 let target = 0, current = 0, started = false;
-const limit = () => {
-  for (const ch of chapters) for (const l of ch.locks) if (!l.done) return ch.start + l.at;
-  return TOTAL;
-};
 const push = (d) => {
-  if (started) target = Math.min(limit(), Math.max(0, target + d));
+  if (started) target = Math.min(TOTAL, Math.max(0, target + d));
 };
 addEventListener('wheel', (e) => {
   e.preventDefault();
@@ -43,26 +39,9 @@ addEventListener('touchmove', (e) => {
   touchY = y;
 }, { passive: false });
 
-// ---------- tap & hold ----------
-let holding = false, holdP = 0, activeLock = null;
-const startHold = (e) => {
-  if (activeLock && !e.target.closest('button, a')) holding = true;
-};
-const endHold = () => (holding = false);
-addEventListener('pointerdown', startHold);
-addEventListener('pointerup', endHold);
-addEventListener('pointercancel', endHold);
-addEventListener('blur', endHold);
 addEventListener('keydown', (e) => {
-  if (e.repeat) return;
-  if ((e.key === ' ' || e.key === 'Enter') && activeLock) {
-    e.preventDefault();
-    holding = true;
-  } else if (['ArrowDown', 'PageDown', ' '].includes(e.key)) push(0.4);
+  if (['ArrowDown', 'PageDown', ' '].includes(e.key)) push(0.4);
   else if (['ArrowUp', 'PageUp'].includes(e.key)) push(-0.4);
-});
-addEventListener('keyup', (e) => {
-  if (e.key === ' ' || e.key === 'Enter') holding = false;
 });
 
 const pointer = { x: 0, y: 0 }, smooth = { x: 0, y: 0 };
@@ -75,15 +54,10 @@ addEventListener('pointermove', (e) => {
 const ui = {
   act: $('#act'),
   subs: $('#subs'),
-  prompt: $('#prompt'),
-  promptLabel: $('#prompt span'),
-  ring: $('#prompt .fill'),
   chapter: $('#chapter'),
   dashes: $('#dashes'),
   end: $('#end')
 };
-const RING = 2 * Math.PI * 44;
-ui.ring.style.strokeDasharray = RING;
 STORY.forEach(() => ui.dashes.append(Object.assign(document.createElement('i'), { innerHTML: '<b></b>' })));
 const subEls = STORY.map((c) =>
   c.subs.map((s) => {
@@ -128,15 +102,6 @@ function updateUI(primary, local) {
     d.firstChild.style.transform = `scaleX(${Math.min(1, Math.max(0, (current - c.start) / c.len))})`;
   });
 
-  if (activeLock) {
-    const [x, y, inFront] = project(primary.scene.holdPoint(), primary.scene.camera);
-    ui.prompt.classList.toggle('on', inFront);
-    ui.prompt.classList.toggle('flip', x > 0.62); // keep the label on screen
-    ui.prompt.style.transform = `translate(${x * innerWidth}px, ${(1 - y) * innerHeight}px)`;
-    ui.promptLabel.textContent = activeLock.label;
-  } else ui.prompt.classList.remove('on');
-  ui.ring.style.strokeDashoffset = RING * (1 - holdP);
-
   const ended = current > TOTAL - 0.7;
   ui.end.classList.toggle('on', ended);
   ui.end.setAttribute('aria-hidden', String(!ended));
@@ -165,22 +130,14 @@ function frame(now) {
     B.scene.update(current - B.start, smooth);
   }
 
-  activeLock = null;
+  // story beats fire on their own as the scroll passes them
   for (const l of A.locks) {
-    if (!l.done && target >= A.start + l.at - 1e-4 && current > A.start + l.at - 0.06) activeLock = l;
-  }
-  if (activeLock) {
-    holdP = holding ? holdP + dt / 1.4 : Math.max(0, holdP - dt * 2);
-    if (holdP >= 1) {
-      activeLock.done = true;
-      A.scene.trigger(activeLock.event);
+    if (!l.done && current >= A.start + l.at) {
+      l.done = true;
+      A.scene.trigger(l.event);
       sound.whoosh();
-      holdP = 0;
-      holding = false;
-      target += 0.3;
     }
-  } else holdP = 0;
-  sound.hold(holding && activeLock ? holdP : 0);
+  }
 
   const primary = mix > 0.5 ? B : A;
   updateUI(primary, current - primary.start);

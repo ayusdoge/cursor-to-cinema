@@ -6,7 +6,7 @@ import { CinemaScene } from './scenes/cinema.js';
 
 // The whole film, in scroll units (~1 unit ≈ a few wheel ticks).
 // len: how long the scene lasts. out: wipe into the next scene (mode 0 ink, 1 zoom, 2 ink ring).
-// locks: scroll stops at `at` until the viewer holds. subs: subtitles (pos tl / tr / bl / br).
+// locks: story beats that fire `event` when the scroll passes `at`. subs: subtitles (pos tl / tr / bl / br).
 // EDIT: change any subtitle text here.
 export const STORY = [
   {
@@ -14,7 +14,7 @@ export const STORY = [
     act: ['Act I', 'Blank', 'Page'],
     len: 7,
     out: { mode: 0, len: 0.9 },
-    locks: [{ at: 2.3, event: 'type', label: 'Hold to type' }],
+    locks: [{ at: 2.3, event: 'type' }],
     subs: [
       { text: 'Every story starts\non a blank page.', from: 1.0, to: 1.8, pos: 'tl' },
       { text: 'A cursor blinks,\nwaiting for the first word.', from: 1.8, to: 2.6, pos: 'br' },
@@ -27,7 +27,7 @@ export const STORY = [
     act: ['Act II', 'Building', 'Worlds'],
     len: 4.4,
     out: { mode: 1, len: 1 },
-    locks: [{ at: 2.6, event: 'roll', label: 'Hold to roll' }],
+    locks: [{ at: 2.6, event: 'roll' }],
     subs: [
       { text: 'The code grew hills,\ntrees and sky.', from: 1.1, to: 1.9, pos: 'tl' },
       { text: 'A world worth filming.', from: 1.9, to: 2.6, pos: 'br' },
@@ -52,8 +52,8 @@ export const STORY = [
     len: 5.4,
     out: { mode: 2, len: 1 },
     locks: [
-      { at: 2.0, event: 'cut', label: 'Hold to cut' },
-      { at: 3.5, event: 'grade', label: 'Hold to grade' }
+      { at: 2.0, event: 'cut' },
+      { at: 3.5, event: 'grade' }
     ],
     subs: [
       { text: 'Then came the edit.', from: 1.1, to: 1.6, pos: 'tl' },

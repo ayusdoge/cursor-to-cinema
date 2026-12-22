@@ -3,7 +3,7 @@ import { StoryScene, toon, rng, ease, cameraPath } from './kit.js';
 
 // Act IV — a giant video editor lying in the desert (CapCut / Premiere style): track headers,
 // timecode ruler, clips with thumbnails and waveforms, a playhead.
-// Hold to cut: gaps ripple closed. Hold to grade: flat LOG thumbnails turn into graded color.
+// The cut: gaps ripple closed. The grade: flat LOG thumbnails turn into graded color.
 // Both waves start at the playhead.
 
 const PH = 40; // playhead x
@@ -246,9 +246,6 @@ export class CutScene extends StoryScene {
     this.aim(pointer);
   }
 
-  holdPoint() {
-    return new THREE.Vector3(PH, TOP + 4.8, -7.8);
-  }
 
   focusPoint() {
     return new THREE.Vector3(PH, TOP, -3.3);

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { StoryScene, toon, noise, ease, range, cameraPath } from './kit.js';
 
-// Act I — a giant cursor on notebook paper. Hold to type: real code types itself out line by line,
+// Act I — a giant cursor on notebook paper. Scroll to type: real code types itself out line by line,
 // then the lines lift off the page and stand up into a floating city of code.
 
 // EDIT: the code that gets typed
@@ -114,16 +114,17 @@ export class PageScene extends StoryScene {
     margin.position.set(-3, 0.01, 0);
     s.add(margin);
 
-    // I-beam text cursor
+    // I-beam text cursor, lying flat on the paper and spanning one line of text like the code strips
     const ink = toon('#2b2a33');
     this.cursor = new THREE.Group();
-    const stem = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.4, 0.22), ink);
-    stem.position.y = 1.2;
-    const capTop = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.14, 0.22), ink);
-    capTop.position.y = 2.4;
+    const stem = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.4, 0.22), ink);
+    const capTop = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.14, 0.22), ink);
+    capTop.position.y = 0.7;
     const capBottom = capTop.clone();
-    capBottom.position.y = 0.07;
+    capBottom.position.y = -0.7;
     this.cursor.add(stem, capTop, capBottom);
+    this.cursor.rotation.x = -Math.PI / 2;
+    this.cursor.position.y = 0.13; // half the box depth, so it rests on the paper
     s.add(this.cursor);
 
     // code strips: anchored at their left/bottom edge so they can grow while typing and stand up later
@@ -163,7 +164,7 @@ export class PageScene extends StoryScene {
 
   update(local, pointer) {
     const typed = this.since('type');
-    // the hold types the first line; scrolling types the rest
+    // the beat types the first line on its own; scrolling types the rest
     const count = typed < 0 ? 0 : Math.max(Math.min(this.lines[0].chars + 4, typed * 14), range(local, 2.4, 4.2) * this.totalChars);
     const rise = range(local, 4.0, 6.4);
 
@@ -196,7 +197,4 @@ export class PageScene extends StoryScene {
     this.aim(pointer);
   }
 
-  holdPoint() {
-    return this.cursor.position.clone().setY(1.6);
-  }
 }

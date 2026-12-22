@@ -330,71 +330,6 @@ button {
 .sub.bl { bottom: 17vh; left: 8vw; }
 .sub.br { bottom: 17vh; right: 8vw; text-align: right; }
 
-/* ---------- hold prompt ---------- */
-.prompt {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 6;
-  width: 0;
-  height: 0;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-}
-
-.prompt.on {
-  opacity: 1;
-}
-
-.prompt svg {
-  position: absolute;
-  width: 84px;
-  height: 84px;
-  left: -42px;
-  top: -42px;
-  overflow: visible;
-  animation: breathe 1.6s ease-in-out infinite;
-}
-
-.prompt circle {
-  fill: none;
-  stroke: var(--cream);
-  stroke-width: 3;
-  filter: drop-shadow(1px 1px 0 var(--ink));
-  stroke-dasharray: 4 7;
-}
-
-.prompt circle.fill {
-  stroke: var(--accent);
-  stroke-width: 6;
-  transform: rotate(-90deg);
-  transform-origin: 50% 50%;
-  filter: none;
-}
-
-.prompt span {
-  position: absolute;
-  left: 54px;
-  top: -0.6em;
-  white-space: nowrap;
-  font: 800 0.95rem var(--display);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--cream);
-  -webkit-text-stroke: 0.6px var(--ink);
-  text-shadow: 2px 2px 0 var(--ink);
-}
-
-.prompt.flip span {
-  left: auto;
-  right: 54px;
-}
-
-@keyframes breathe {
-  50% { scale: 1.08; }
-}
-
 /* ---------- end card ---------- */
 .end {
   position: fixed;
@@ -491,5 +426,5 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .caret, .sound i, .prompt svg { animation: none; }
+  .caret, .sound i { animation: none; }
 }

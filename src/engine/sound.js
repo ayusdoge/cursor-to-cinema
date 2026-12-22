@@ -1,4 +1,4 @@
-// All sound is made in code: wind, a soft pad per act, a rising hum while holding, a whoosh on release.
+// All sound is made in code: wind, a soft pad per act, a whoosh on each story beat.
 
 const ACT_NOTES = [220, 196, 174.61, 246.94, 261.63];
 
@@ -53,25 +53,12 @@ export class Sound {
       return o;
     });
 
-    this.hum = ctx.createOscillator();
-    this.hum.type = 'triangle';
-    this.humGain = ctx.createGain();
-    this.humGain.gain.value = 0;
-    this.hum.connect(this.humGain).connect(this.master);
-    this.hum.start();
     this.on = true;
   }
 
   setAct(i) {
     if (!this.ctx) return;
     for (const o of this.pad) o.frequency.setTargetAtTime(ACT_NOTES[i] ?? ACT_NOTES[0], this.ctx.currentTime, 1.5);
-  }
-
-  hold(p) {
-    if (!this.ctx) return;
-    const t = this.ctx.currentTime;
-    this.humGain.gain.setTargetAtTime(p > 0 ? 0.05 : 0, t, 0.08);
-    this.hum.frequency.setTargetAtTime(110 + p * 220, t, 0.05);
   }
 
   whoosh() {

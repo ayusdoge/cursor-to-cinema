@@ -104,9 +104,6 @@ export class StoryScene {
     this.camera.updateProjectionMatrix();
   }
 
-  holdPoint() {
-    return null; // world position of the "hold" prompt
-  }
 
   focusPoint() {
     return null; // world position the outgoing transition centers on

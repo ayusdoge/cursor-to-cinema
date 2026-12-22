@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { StoryScene, toon, rng, noise, ease, cameraPath } from './kit.js';
 
-// Act II — the code becomes hills, trees and sky. A film camera waits on the hilltop. Hold to roll.
+// Act II — the code becomes hills, trees and sky. A film camera waits on the hilltop, then rolls.
 
 const height = (x, z) =>
   (noise(x * 0.04, z * 0.04) - 0.5) * 10 +
@@ -125,9 +125,6 @@ export class WorldScene extends StoryScene {
     this.aim(pointer);
   }
 
-  holdPoint() {
-    return new THREE.Vector3(0, this.top + 2.9, -10);
-  }
 
   focusPoint() {
     return new THREE.Vector3(0, this.top + 2.05, -8.9);

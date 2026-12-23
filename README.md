@@ -1,5 +1,7 @@
 # From Cursor to Cinema
 
+**[Watch it live](https://websiteproj-ecru.vercel.app)** (sound on, scroll slowly)
+
 A portfolio told as a scroll-driven short film. One continuous camera move goes from a blinking cursor on a blank page to a cinema premiere, where my projects appear as posters.
 
 ![Four scenes: code on notebook paper, a film-strip tunnel, an editing timeline and a cinema](./docs/screenshot.jpg)
